@@ -5,9 +5,9 @@
 
 ### Page contents
 
-- [Общие сведения](#section-1)
-- [Окружение](#section-2)
-- [Доступные настройки](#section-3)
+- [Общие сведения](#section)
+- [Окружение](#section-1)
+- [Доступные настройки](#section-2)
 - [Ссылки для загрузки](https://moddb.com/mods/esrm)
 - [English version](https://adslbarxatov.github.io/Randomaze)
 
