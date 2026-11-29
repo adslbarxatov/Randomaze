@@ -1,5 +1,5 @@
 # ES: Randomaze: user guide
-> **ƒ** &nbsp;RD AAOW FDL; 23.09.2024; 21:58
+> **ƒ** &nbsp;RD AAOW FDL; 30.11.2026; 2:46
 
 
 
@@ -9,6 +9,7 @@
 - [Environment](#environment)
 - [Available settings](#available-settings)
 - [Download links](https://moddb.com/mods/esrm)
+- [Версия на русском языке](https://adslbarxatov.github.io/Randomaze/ru)
 
 ---
 
@@ -57,14 +58,14 @@ The tool requires next components, directories and files for work:
 | Sun lighting coefficient | Affects outdoor brightness and the type of sky | 1 – 6 | Yes | `LO` | `esrm_outlight` |
 | Use neon lighting flag | Allows addition of neon lamps on too dark sections | 0 / 1 | No | `NL` | `esrm_neon` |
 | Use ceiling holes flag | Allows addition of ceiling holes on too dark sections | 0 / 1 | No | `CH` | `esrm_ceiling_holes` |
-| Crates density coefficient | Describes, how much enemies will be replaced with crates with bugs or explosives | 0 – 5 | Yes | `CD` | `esrm_crates` |
+| Crates density coefficient | Describes, how much enemies will be replaced with crates | 0 – 5 | Yes | `CD` | `esrm_crates` |
 | Gravity coefficient | Affects the gravity percentage for all objects on the map | 1 – 20 (10 = 100%) | Yes | `GR` | `esrm_gravity` |
-| Button mode | Adds the button(s) that should be found and pressed to open the exit gate | Quantity, 1 / 2 / 3 | No | `BM` | `esrm_button` |
+| Button mode | Adds the button(s) that should be found and pressed to open the exit gate (*no*, *one*, *two*) | 1 / 2 / 3 | No | `BM` | `esrm_button` |
 | Map section types | Sets allowed types of map sections (*all*, *only under sky* or *only inside*) | 1 / 2 / 3 | No | `ST` | `esrm_sections` |
 | Floors type | Sets the floors type for the map | 1 (single floor), 2 (balconies, no items), 3 (balconies, items), 4 (two separated floors) | Yes | `TF` | `esrm_floors_type` |
-| Allow monster makers flag | Allows replacement of some monsters with monster makers | 0 / 1 | No | `MM` | `esrm_makers` |
+| Allow monster makers flag | Allows replacement of some monsters with monster makers with delayed triggering | 0 / 1 | No | `MM` | `esrm_makers` |
 | Map barrier types | Sets allowed types of barriers between map sections (*glass*, *fabric* or *both*) | 1 / 2 / 3 | No | `BT` | `esrm_barriers` |
 | Fog coefficient | Affects the fog density percentage on the map | 0 – 10 (0 = 0%, 10 = 100%) | Yes | `FC` | `esrm_fog` |
 | Water level | Affects the water level on the map | 0 – 9 (0 = 0%, 5 = 25%) | Yes | `WL` | `esrm_water` |
-| Enemies permissions list | Consists of probabilities for monsters on maps | (the line of **probabilities** (**0 – 5**) for assassins, bullchickens, controllers, houndeyes, human grunts, headcrabs, tripmines, barnacles, alien grunts, alien slaves, turrets and zombies) | No | `EP` | `esrm_enemies_list` |
-| Items permissions list | Consists of probabilities for weapons and items that will be allowed on maps (both on floors and in crates) | (the line of **probabilities** (**0 – 5**) for healthkits, batteries, grenades, 9mm handguns, satchels, .357 pythons, crossbows, gauss, crowbars, hornetguns, 9mm ARs, shotguns, RPGs, tripmines, snarks, egons and axes) | No | `IP` | `esrm_items_list` |
+| Enemies probabilities line | Consists of probabilities for monsters on maps | (the line of **probabilities** (**0 – 5**) for assassins, bullchickens, controllers, houndeyes, human grunts, headcrabs, tripmines, barnacles, alien grunts, alien slaves, turrets and zombies) | No | `EP` | `esrm_enemies_list` |
+| Items probabilities line | Consists of probabilities for weapons and items that will be allowed on maps (both on floors and in crates) | (the line of **probabilities** (**0 – 5**) for healthkits, armor, grenades, 9mm handguns, satchels, .357 pythons, crossbows, gauss guns, crowbars, hornetguns, 9mm ARs, shotguns, RPGs, tripmines, snarks, gluon guns and axes) | No | `IP` | `esrm_items_list` |

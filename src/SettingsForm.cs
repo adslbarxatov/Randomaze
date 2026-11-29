@@ -37,6 +37,7 @@ namespace RD_AAOW
 			{
 			// Инициализация и локализация формы
 			InitializeComponent ();
+			RDGenerics.LoadWindowDimensions (this);
 
 			RDLocale.SetControlText (this.Name, EnemiesTab);
 			RDLocale.SetControlText (this.Name, Generic2Tab);
@@ -219,6 +220,11 @@ namespace RD_AAOW
 		private void BAbort_Click (object sender, EventArgs e)
 			{
 			this.Close ();
+			}
+
+		private void SettingsForm_FormClosing (object sender, FormClosingEventArgs e)
+			{
+			RDGenerics.SaveWindowDimensions (this);
 			}
 
 		/// <summary>

@@ -1,5 +1,12 @@
 Randomaze: changes log
 
+Version 7.4:
+• Added the complete russian localization;
+• Added the regular menu for the main window;
+• Fixed the inability to remember location of the settings window;
+• Added glass window for every ceiling hole;
+• Fixed some geometry conflicts
+
 Version 7.3.5:
 • Internal assemblies have been updated
 

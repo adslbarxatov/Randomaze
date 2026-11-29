@@ -1616,15 +1616,16 @@ namespace RD_AAOW
 		/// <param name="RotateFloorTexture">Коэффициент поворота текстуры пола с шагом в 45 градусов (0 – 3)</param>
 		/// <param name="RotateCeilingTexture">Коэффициент поворота текстуры потолка с шагом в 45 градусов (0 – 3)</param>
 		/// <param name="AllowCeilingHoles">Флаг разрешения сквозных отверстий в потолке</param>
-		public static void WriteMapCeilingAndFloorField (Point RelativePosition, string CeilingTexture,
+		/// <returns>Возвращает true, если в этом вызове было добавлено окно в потолке</returns>
+		public static bool WriteMapCeilingAndFloorField (Point RelativePosition, string CeilingTexture,
 			byte RotateCeilingTexture, string FloorTexture, byte RotateFloorTexture, bool AllowCeilingHoles)
 			{
 			// Запись
 			Point p = EvaluateAbsolutePosition (RelativePosition);
-			string x1 = (p.X - 64).ToString ();
-			string x2 = (p.X + 64).ToString ();
-			string y1 = (p.Y - 64).ToString ();
-			string y2 = (p.Y + 64).ToString ();
+			string x1 = (p.X - WallLength / 2).ToString ();
+			string x2 = (p.X + WallLength / 2).ToString ();
+			string y1 = (p.Y - WallLength / 2).ToString ();
+			string y2 = (p.Y + WallLength / 2).ToString ();
 
 			bool underSky = IsSkyTexture (CeilingTexture);
 			string h2 = (wallHeight + 32).ToString ();
@@ -1645,7 +1646,7 @@ namespace RD_AAOW
 					[CeilingTexture, CeilingTexture, CeilingTexture, CeilingTexture, CeilingTexture, CeilingTexture],
 					zeroTexAngleOffset, zeroTexAngleOffset,
 					[cAng, "0", "0", "0", "0", cAng], noTexScale);
-				return;
+				return false;
 				}
 
 			// Потолок с отверстием
@@ -1667,9 +1668,44 @@ namespace RD_AAOW
 			WriteBlock ([xil, yir, h1, xir, y2, h2],
 				tex6, zeroTexAngleOffset, zeroTexAngleOffset, ang6, noTexScale);
 
-			WriteBlock ([xil, yil, h2, xir, yir, (wallHeight + 36).ToString ()],
+			// Опущена ниже, чтобы её не было видно с «улицы»
+			WriteBlock ([xil, yil, (wallHeight + 16).ToString (), xir, yir, (wallHeight + 16 + 4).ToString ()],
 				[SkyTexture, SkyTexture, SkyTexture, SkyTexture, SkyTexture, SkyTexture],
 				zeroTexAngleOffset, zeroTexAngleOffset, zeroTexAngleOffset, noTexScale);
+
+			return true;
+			}
+
+		/// <summary>
+		/// Метод записывает пол и потолок на карту
+		/// </summary>
+		/// <param name="RelativePosition">Относительная позиция точки создания</param>
+		public static void WriteMapCeilingWindow (Point RelativePosition)
+			{
+			// Запись
+			Point p = EvaluateAbsolutePosition (RelativePosition);
+
+			// Потолок с отверстием
+			string xil = (p.X + 20).ToString ();
+			string xir = (p.X + 50).ToString ();
+			string yil = (p.Y - 35).ToString ();
+			string yir = (p.Y + 35).ToString ();
+			string tex = GetGlassTexture (0);
+
+			// Запись
+			Write ("{\n");
+			AddEntity (MapClasses.Breakable);
+			
+			Write ("\"rendermode\" \"2\"\n");
+			Write ("\"renderamt\" \"120\"\n");
+			Write ("\"material\" \"0\"\n");
+			Write ("\"health\" \"20\"\n");
+
+			WriteBlock ([xil, yil, wallHeight.ToString (), xir, yir, (wallHeight + 16).ToString ()],
+				[tex, tex, tex, tex, tex, tex],
+				zeroTexAngleOffset, zeroTexAngleOffset, zeroTexAngleOffset, noTexScale);
+
+			Write ("}\n");
 			}
 
 		/// <summary>
@@ -2094,13 +2130,17 @@ namespace RD_AAOW
 			{
 			try
 				{
-				FS2 = new FileStream (MapPath, FileMode.Create);
+				FS = new FileStream (MapPath, FileMode.Create);
 				}
 			catch
 				{
 				return false;
 				}
-			SW2 = new StreamWriter (FS2, RDGenerics.GetEncoding (RDEncodings.UTF8));
+
+			if (RDLocale.CurrentLanguage == RDLanguages.ru_ru)
+				SW = new StreamWriter (FS, RDGenerics.GetEncoding (RDEncodings.CP1251));
+			else
+				SW = new StreamWriter (FS, RDGenerics.GetEncoding (RDEncodings.UTF8));
 			mapOpened = true;
 
 			// Начало карты
@@ -2135,13 +2175,14 @@ namespace RD_AAOW
 			// Параметры первой карты
 			if (MapNumber == 1)
 				{
-				Write ("\"chaptertitle\" \"" + ProgramDescription.AssemblyNamePrefix + ProgramDescription.AssemblyMainName + "\"\n");
+				Write ("\"chaptertitle\" \"" + ProgramDescription.AssemblyNamePrefix + ProgramDescription.AssemblyMainName +
+					", " + RDLocale.GetText ("MapTitlePrefix").ToLower () + "1\"\n");
 				Write ("\"startdark\" \"1\"\n");
 				Write ("\"gametitle\" \"1\"\n");
 				}
 			else
 				{
-				Write ("\"chaptertitle\" \"Map #" + MapNumber.ToString ("D3") + "\"\n");
+				Write ("\"chaptertitle\" \"" + RDLocale.GetText ("MapTitlePrefix") + MapNumber.ToString ("D3") + "\"\n");
 				}
 
 			// Создание цвета ламп
@@ -2164,8 +2205,8 @@ namespace RD_AAOW
 			// Завершено
 			return mapOpened;
 			}
-		private static FileStream FS2;
-		private static StreamWriter SW2;
+		private static FileStream FS;
+		private static StreamWriter SW;
 		private static bool mapOpened = false;
 
 		/// <summary>
@@ -2178,7 +2219,7 @@ namespace RD_AAOW
 			if (!mapOpened)
 				return false;
 
-			SW2.Write (Data);
+			SW.Write (Data);
 			return true;
 			}
 
@@ -2190,8 +2231,8 @@ namespace RD_AAOW
 			if (!mapOpened)
 				return;
 
-			SW2.Close ();
-			FS2.Close ();
+			SW.Close ();
+			FS.Close ();
 			mapOpened = false;
 			}
 
