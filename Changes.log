@@ -1,5 +1,10 @@
 Randomaze: changes log
 
+Version 7.4.1:
+• Updated the method of retrieving of the release version;
+• Fixed some text lines in the settings interface;
+• Re-added missing WADs
+
 Version 7.4:
 • Added the complete russian localization;
 • Added the regular menu for the main window;
