@@ -1,5 +1,8 @@
 Randomaze: changes log
 
+Version 7.4.2:
+• Density of the walls can now be reduced to almost the state of a hall with columns
+
 Version 7.4.1:
 • Updated the method of retrieving of the release version;
 • Fixed some text lines in the settings interface;
